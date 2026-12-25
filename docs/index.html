@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A short, silent replay of a verified n8n workflow with synthetic data.">
+<title>Workflow lab · Callback and quote review</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:clamp(1rem,4vw,3rem) 5vw 3rem;max-width:1160px;background:#0a1220;color:#fbfcfe;font:1.05rem/1.6 system-ui,sans-serif}
+a{color:#80f2bb;text-underline-offset:.24em}
+header,nav{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;color:#b2c4dc}
+h1{margin:1.6rem 0 .6rem;font-size:clamp(1.9rem,4.2vw,3.35rem);line-height:1.12;letter-spacing:-.05em}
+p{margin:.6rem 0 1.4rem;max-width:78ch;color:#b2c4dc}
+video{width:100%;display:block;aspect-ratio:16/9;border:1px solid #314056;background:#0a1220;border-radius:8px}
+nav{margin:1rem 0 1.7rem}summary{cursor:pointer;color:#fbfcfe;font-weight:600}
+details{border-top:1px solid #314056;padding-top:1rem}li{margin:.6rem 0;color:#b2c4dc}
+</style>
+</head>
+<body>
+<header><strong>Workflow lab</strong><a href="https://github.com/cobysmckinney/workflow-lab">View on GitHub</a></header>
+<main>
+<h1>Callback and quote review</h1>
+<p>Four fictional leads, 16 events and two eligible actions. This silent replay follows a local n8n test run. No calls or messages were sent.</p>
+<video src="lead-replay.mp4" controls playsinline preload="metadata" poster="replay.png" aria-label="29-second workflow replay. A text description follows."></video>
+<nav aria-label="Example files"><a href="https://github.com/cobysmckinney/workflow-lab/tree/main/home-services">Workflow and tests</a><a href="https://github.com/cobysmckinney/workflow-lab/blob/main/home-services/receipt.json">Decision log</a><a href="lead-replay.mp4">Open MP4</a></nav>
+<details><summary>Read the replay</summary>
+<ol>
+<li>Four leads arrive. A and C allow a callback. B and D do not. D separately allows quote follow-up.</li>
+<li>C opts out. At 12 simulated seconds, A qualifies for a callback. The repeated event, B's missing permission and C's opt-out all lead to holds.</li>
+<li>A and D have open quotes. A replies, so only D qualifies for a follow-up. D books and the next reminder stops.</li>
+<li>The same decisions were verified in Node.js and n8n. Both runs recorded one eligible callback, one eligible quote follow-up, five held actions and one booking.</li>
+</ol></details>
+<p>Built and tested with OpenAI Codex. For a different example, see <a href="https://github.com/cobysmckinney/workflow-lab/tree/main/book-print">how the print workflow handles duplicate orders</a>.</p>
+</main>
+</body></html>
