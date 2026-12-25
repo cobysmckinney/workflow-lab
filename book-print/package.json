@@ -1,0 +1,16 @@
+{
+  "name": "book-print-proof",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "demo": "node demo.mjs",
+    "test": "node --test test.mjs"
+  },
+  "dependencies": {
+    "pdf-lib": "1.17.1"
+  }
+}

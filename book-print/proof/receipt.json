@@ -1,0 +1,49 @@
+{
+  "mode": "offline simulation",
+  "events": [
+    {
+      "step": "Pages received",
+      "outcome": "1, 10, 11, 12, 2, 3, 4, 5, 6, 7, 8, 9"
+    },
+    {
+      "step": "Unpaid order",
+      "outcome": "awaiting-payment"
+    },
+    {
+      "step": "Paid order",
+      "outcome": "accepted"
+    },
+    {
+      "step": "Payment replay",
+      "outcome": "duplicate"
+    },
+    {
+      "step": "Edited quantity",
+      "outcome": "review-change"
+    },
+    {
+      "step": "Shipment accepted",
+      "outcome": true
+    },
+    {
+      "step": "Duplicate shipment accepted",
+      "outcome": false
+    },
+    {
+      "step": "Total print requests",
+      "outcome": 1
+    },
+    {
+      "step": "Printer timeout on a second item",
+      "outcome": "reconcile"
+    },
+    {
+      "step": "Retry after timeout",
+      "outcome": "reconcile"
+    },
+    {
+      "step": "Attempts on second item",
+      "outcome": 1
+    }
+  ]
+}
