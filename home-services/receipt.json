@@ -1,0 +1,140 @@
+{
+  "audit": [
+    {
+      "at": 0,
+      "lead": "A",
+      "location": "West",
+      "type": "web_lead",
+      "action": "review",
+      "reason": "Callback permission documented"
+    },
+    {
+      "at": 1,
+      "lead": "B",
+      "location": "West",
+      "type": "web_lead",
+      "action": "review",
+      "reason": "No documented callback permission"
+    },
+    {
+      "at": 2,
+      "lead": "C",
+      "location": "West",
+      "type": "web_lead",
+      "action": "review",
+      "reason": "Callback permission documented"
+    },
+    {
+      "at": 3,
+      "lead": "D",
+      "location": "West",
+      "type": "web_lead",
+      "action": "review",
+      "reason": "No documented callback permission"
+    },
+    {
+      "at": 4,
+      "lead": "C",
+      "location": "West",
+      "type": "opt_out",
+      "action": "stop",
+      "reason": "Opt-out recorded"
+    },
+    {
+      "at": 12,
+      "lead": "A",
+      "location": "West",
+      "type": "callback_due",
+      "action": "callback",
+      "reason": "Eligible at +12s"
+    },
+    {
+      "at": 13,
+      "lead": "A",
+      "location": "West",
+      "type": "callback_due",
+      "action": "hold",
+      "reason": "Event already received"
+    },
+    {
+      "at": 15,
+      "lead": "B",
+      "location": "West",
+      "type": "callback_due",
+      "action": "hold",
+      "reason": "Callback permission missing"
+    },
+    {
+      "at": 18,
+      "lead": "C",
+      "location": "West",
+      "type": "callback_due",
+      "action": "hold",
+      "reason": "Customer opted out"
+    },
+    {
+      "at": 150,
+      "lead": "A",
+      "location": "West",
+      "type": "quote_open",
+      "action": "review",
+      "reason": "Open estimate recorded"
+    },
+    {
+      "at": 160,
+      "lead": "D",
+      "location": "West",
+      "type": "quote_open",
+      "action": "review",
+      "reason": "Open estimate recorded"
+    },
+    {
+      "at": 170,
+      "lead": "A",
+      "location": "West",
+      "type": "reply",
+      "action": "stop",
+      "reason": "Customer replied"
+    },
+    {
+      "at": 180,
+      "lead": "A",
+      "location": "West",
+      "type": "follow_up_due",
+      "action": "hold",
+      "reason": "Customer already replied"
+    },
+    {
+      "at": 190,
+      "lead": "D",
+      "location": "West",
+      "type": "follow_up_due",
+      "action": "follow_up",
+      "reason": "Open estimate with permission"
+    },
+    {
+      "at": 200,
+      "lead": "D",
+      "location": "West",
+      "type": "booked",
+      "action": "stop",
+      "reason": "Booking confirmed"
+    },
+    {
+      "at": 220,
+      "lead": "D",
+      "location": "West",
+      "type": "follow_up_due",
+      "action": "hold",
+      "reason": "Booking already confirmed"
+    }
+  ],
+  "totals": {
+    "events": 16,
+    "leads": 4,
+    "callbacks": 1,
+    "followUps": 1,
+    "held": 5,
+    "bookings": 1
+  }
+}

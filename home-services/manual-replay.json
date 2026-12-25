@@ -1,0 +1,98 @@
+{
+  "id": "offlineleadreview",
+  "name": "Callback and quote replay",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "f8cd66f1-e179-400c-89df-6f2277d639ba",
+      "name": "Start offline replay",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "function scenario() {\n  const input=[];\n  const event=(at,lead,type,extra={})=>input.push({event:'e'+input.length,location:'West',at,lead,type,...extra});\n  const ok={callback:true,quoteFollowUp:true,evidence:'sample-form-v1',at:0};\n  event(0,'A','web_lead',{consent:ok});\n  event(1,'B','web_lead',{consent:{callback:false}});\n  event(2,'C','web_lead',{consent:ok});\n  event(3,'D','web_lead',{consent:{...ok,callback:false}});\n  event(4,'C','opt_out');\n  event(12,'A','callback_due');\n  event(13,'A','callback_due',{event:'e5'});\n  event(15,'B','callback_due');\n  event(18,'C','callback_due');\n  event(150,'A','quote_open',{quote:'work-1'});\n  event(160,'D','quote_open',{quote:'work-2'});\n  event(170,'A','reply');\n  event(180,'A','follow_up_due',{quote:'work-1'});\n  event(190,'D','follow_up_due',{quote:'work-2'});\n  event(200,'D','booked');\n  event(220,'D','follow_up_due',{quote:'work-2'});\n  return input;\n}\nreturn scenario().map(json=>({json}));",
+        "mode": "runOnceForAllItems"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "76b2960a-bcfb-4868-a6b4-52d74666b442",
+      "name": "Four synthetic leads"
+    },
+    {
+      "parameters": {
+        "jsCode": "function route(events) {\n  const seen=new Map(), state=new Map(), pending=new Set(), audit=[];\n  const nonempty=s=>typeof s==='string' && !!s.trim();\n  const terminal=new Set(['reply','booked','opt_out','accepted']);\n  const permission=(e,scope)=>e.consent?.[scope]===true && nonempty(e.consent.evidence)\n    && Number.isSafeInteger(e.consent.at) && e.consent.at>=0 && e.consent.at<=e.at;\n  const key=(...k)=>JSON.stringify(k);\n  let clock=-1;\n  for(const e of events) {\n    if(![e.event,e.lead,e.location,e.type].every(nonempty) || !Number.isSafeInteger(e.at) || e.at<clock)\n      throw Error('Each event needs a location, lead, event ID, type and ordered processing time');\n    clock=e.at;\n    const eventKey=key(e.location,e.event), leadKey=key(e.location,e.lead);\n    const log=(action,reason)=>audit.push({at:e.at,lead:e.lead,location:e.location,type:e.type,action,reason});\n    const entry=state.get(leadKey) || {seenLead:false,stop:null,phone:false,quote:false,booked:false};\n    state.set(leadKey,entry);\n    const prior=seen.get(eventKey);\n    if(prior) {\n      if(prior!==key(e.lead,e.type)) throw Error('Conflicting event identity');\n      log('hold','Event already received'); continue;\n    }\n    seen.set(eventKey,key(e.lead,e.type));\n    if(terminal.has(e.type)) {\n      if(e.type==='booked') entry.booked=true;\n      if(!entry.stop || e.type==='opt_out') entry.stop=e.type;\n      entry.phone=false;entry.quote=false;\n      log('stop',({booked:'Booking confirmed',reply:'Customer replied',opt_out:'Opt-out recorded',accepted:'Quote accepted'})[e.type]);\n      continue;\n    }\n    if(entry.stop) {\n      const reason={booked:'Booking already confirmed',reply:'Customer already replied',opt_out:'Customer opted out',accepted:'Quote already accepted'};\n      log('hold',reason[entry.stop]);continue;\n    }\n    if(e.type==='web_lead') {\n      if(entry.seenLead) {log('hold','Lead already received');continue}\n      entry.seenLead=true;\n      entry.start=e.at;\n      entry.phone=permission(e,'callback');\n      entry.quote=permission(e,'quoteFollowUp');\n      // Synthetic delivery attempts are separate events so consent can be\n      // rechecked just before dispatch. Only the intent is recorded here.\n      log('review',entry.phone?'Callback permission documented':'No documented callback permission');\n      continue;\n    }\n    if(!entry.seenLead) {log('hold','Unknown lead');continue}\n    if(e.type==='callback_due') {\n      if(!entry.phone) {log('hold','Callback permission missing');continue}\n      if(e.at-entry.start>=60) {log('hold','Missed one-minute window');continue}\n      const callback=key(e.location,e.lead,'callback');\n      if(pending.has(callback)) {log('hold','Callback already queued');continue}\n      pending.add(callback);\n      log('callback','Eligible at +'+(e.at-entry.start)+'s');continue;\n    }\n    if(e.type==='quote_open') {\n      if(!nonempty(e.quote)) {log('hold','Missing quote ID');continue}\n      entry.open=e.quote;\n      log('review','Open estimate recorded');continue;\n    }\n    if(e.type==='follow_up_due') {\n      if(!entry.quote) {log('hold','Follow-up permission missing');continue}\n      if(!nonempty(e.quote)||entry.open!==e.quote) {log('hold','No matching open estimate');continue}\n      const msg=key(e.location,e.lead,e.quote,'follow_up');\n      if(pending.has(msg)) {log('hold','Follow-up already queued');continue}\n      pending.add(msg);\n      log('follow_up','Open estimate with permission'); continue;\n    }\n    log('hold','Unsupported event type');\n  }\n  const count=a=>audit.filter(line=>line.action===a).length;\n  return {\n    audit,\n    totals:{events:events.length,leads:[...state.values()].filter(v=>v.seenLead).length,\n      callbacks:count('callback'),followUps:count('follow_up'),held:count('hold'),\n      bookings:[...state.values()].filter(v=>v.seenLead&&v.booked).length}\n  };\n}\nreturn [{json:route($input.all().map(i=>i.json))}];",
+        "mode": "runOnceForAllItems"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ],
+      "id": "5058dd49-f225-449f-9886-7b2b01ebb162",
+      "name": "Recheck each action"
+    },
+    {
+      "parameters": {
+        "jsCode": "const report=$input.first().json;\nconst t=report.totals;\nif(t.events!==16||t.callbacks!==1||t.followUps!==1||t.bookings!==1||t.held!==5)throw Error('Check the action counts');\nreturn [{json:report}];",
+        "mode": "runOnceForAllItems"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ],
+      "id": "e3c08c1a-3ab0-45af-95db-39cf4f45cbc1",
+      "name": "Verify the replay"
+    }
+  ],
+  "connections": {
+    "Start offline replay": {
+      "main": [
+        [
+          {
+            "node": "Four synthetic leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Four synthetic leads": {
+      "main": [
+        [
+          {
+            "node": "Recheck each action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recheck each action": {
+      "main": [
+        [
+          {
+            "node": "Verify the replay",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
