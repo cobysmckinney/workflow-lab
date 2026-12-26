@@ -37,5 +37,3 @@ Open `out/cover.pdf`, `out/interior.pdf` and `out/receipt.json`. Count the petal
 [Customily can produce one file per page](https://help.customily.com/articles/5419388498-multi-file-templates). [Lulu's Print API expects one cover PDF and one interior PDF](https://help.api.lulu.com/en/support/solutions/articles/64000254607-what-files-are-required-for-lulu-print-api-production-). Check the actual export format and template mapping first. The example accepts trusted one-page PDFs and uses illustrative dimensions and standard PDF fonts. The sample is for checking assembly only.
 
 A live integration also needs verified event origins, a production store for jobs and files, restricted file access, reconciliation, expiry and deletion rules, shipping updates, error alerts and a sandbox test against the selected product's page count, trim, bleed, spine, embedded fonts and print requirements. The simulated printer does not submit an order or create a charge.
-
-Built and tested with OpenAI Codex.

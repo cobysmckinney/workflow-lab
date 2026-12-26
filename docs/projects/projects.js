@@ -10,19 +10,22 @@ const linkFor = hash => projects.find(link => link.hash === hash) || projects[0]
 
 function selectProject(link) {
   const { key, caption, description } = link.dataset;
-  const title = [...link.childNodes].find(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim()).textContent.trim();
+  const title = link.querySelector('strong').textContent;
   const url = originalUrls.get(link);
   for (const item of projects) item.removeAttribute('aria-current');
   link.setAttribute('aria-current', 'true');
   link.append(pointer);
 
   artwork.alt = description;
-  artwork.src = key === 'proofpress' ? 'proofpress.jpg' : key + '.png';
+  artwork.src = link.dataset.image || key + '.png';
   document.querySelector('figcaption p').textContent = caption;
   const preview = document.querySelector('#preview');
   preview.href = url;
-  preview.setAttribute('aria-label', 'Try ' + title);
-  document.querySelector('#live').href = url;
+  const isReplay = key === 'workflow-lab';
+  preview.setAttribute('aria-label', (isReplay ? 'Watch ' : 'Try ') + title);
+  const live = document.querySelector('#live');
+  live.href = url;
+  live.querySelector('span').textContent = isReplay ? 'Watch 29s replay' : 'Open demo';
   document.querySelector('#source').href = 'https://github.com/cobysmckinney/' + key;
   document.title = title + ' · Selected projects · Coby McKinney';
 }

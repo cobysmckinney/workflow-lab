@@ -28,6 +28,6 @@ The builder embeds the fixture and the routing function directly into the code n
 
 ## Tested scope
 
-The workflow ran locally in n8n 2.50.20. Its output matched the Node.js replay. Built and tested with OpenAI Codex. All events are synthetic. No CRM, messaging, calling or billing provider is connected.
+The workflow ran locally in n8n 2.50.20. Its output matched the Node.js replay. All events are synthetic. No CRM, messaging, calling or billing provider is connected.
 
 This example processes a bounded batch in arrival order. State exists within that run only. A production version needs verified inbound events, durable per-location state, atomic deduplication, checks for stale events, a final permission check at delivery, cancellation of pending actions and operational monitoring. It also needs an agreed policy for evidence, permissions, contact windows and retention.

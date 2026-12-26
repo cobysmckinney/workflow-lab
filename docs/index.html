@@ -1,38 +1,61 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A short, silent replay of a verified n8n workflow with synthetic data.">
-<title>Workflow lab · Callback and quote review</title>
-<link rel="icon" href="data:,">
-<style>
-*{box-sizing:border-box}
-body{margin:0 auto;padding:clamp(1rem,4vw,3rem) 5vw 3rem;max-width:1160px;background:#0a1220;color:#fbfcfe;font:1.05rem/1.6 system-ui,sans-serif}
-a{color:#80f2bb;text-underline-offset:.24em}
-header,nav{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
-header{justify-content:space-between;color:#b2c4dc}
-h1{margin:1.6rem 0 .6rem;font-size:clamp(1.9rem,4.2vw,3.35rem);line-height:1.12;letter-spacing:-.05em}
-p{margin:.6rem 0 1.4rem;max-width:78ch;color:#b2c4dc}
-video{width:100%;display:block;aspect-ratio:16/9;border:1px solid #314056;background:#0a1220;border-radius:8px}
-nav{margin:1rem 0 1.7rem}summary{cursor:pointer;color:#fbfcfe;font-weight:600}
-details{border-top:1px solid #314056;padding-top:1rem}li{margin:.6rem 0;color:#b2c4dc}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Watch an n8n workflow cancel a reminder after a customer replies and catch a duplicate callback request.">
+  <title>Workflow Lab · Customer follow-ups · Coby McKinney</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='3' y='3' width='34' height='34' rx='8' fill='%231933ef'/%3E%3C/svg%3E">
+  <link rel="preload" href="projects/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family:Inter; src:url("projects/inter.woff2") format("woff2"); font-weight:100 900; font-display:swap; }
+    * { box-sizing:border-box; }
+    body { margin:0 auto; width:90%; max-width:960px; color:#090909; font:clamp(16px,1.6vw,18px)/1.55 Inter,Arial,sans-serif; background:#fff; }
+    a { color:#1935ef; text-decoration:none; font-weight:650; }
+    a:hover { text-decoration:underline; text-underline-offset:.2em; }
+    a:focus-visible,summary:focus-visible { outline:3px solid #1935ef; outline-offset:3px; }
+    header,nav { display:flex; flex-wrap:wrap; align-items:center; }
+    header { min-height:68px; border-bottom:2px solid #090909; justify-content:space-between; }
+    header strong { font-size:1.4em; font-weight:800; letter-spacing:-.04em; }
+    header a,nav a { display:inline-flex; align-items:center; min-height:44px; }
+    h1 { font-size:clamp(33px,5.3vw,62px); margin:.62em 0 .27em; line-height:1.07; letter-spacing:-.048em; text-wrap:balance; }
+    p { max-width:72ch; margin:0 0 1.35em; color:#383838; text-wrap:pretty; }
+    video { width:100%; display:block; aspect-ratio:16/9; background:#0a1220; }
+    nav { column-gap:1.5em; margin:.45em 0; }
+    details { border-block:1px solid #aaa; padding:.6em 0; }
+    summary { cursor:pointer; font-weight:640; padding:.4em 0; }
+    ol { margin:.3em 0 .75em; padding-left:1.5em; }
+    li { max-width:70ch; padding-left:.25em; margin:.5em 0; }
+    footer { display:flex; flex-wrap:wrap; gap:.5em 1em; justify-content:space-between; color:#525252; font-size:.88em; padding:1.1em 0 2em; }
+    @media (max-width:480px) { nav { column-gap:1.1em; font-size:15px; } }
+  </style>
 </head>
 <body>
-<header><strong>Workflow lab</strong><a href="https://github.com/cobysmckinney/workflow-lab">View on GitHub</a></header>
-<main>
-<h1>Callback and quote review</h1>
-<p>Four fictional leads, 16 events and two eligible actions. This silent replay follows a local n8n test run. No calls or messages were sent.</p>
-<video src="lead-replay.mp4" controls playsinline preload="metadata" poster="replay.png" aria-label="29-second workflow replay. A text description follows."></video>
-<nav aria-label="Example files"><a href="https://github.com/cobysmckinney/workflow-lab/tree/main/home-services">Workflow and tests</a><a href="https://github.com/cobysmckinney/workflow-lab/blob/main/home-services/receipt.json">Decision log</a><a href="lead-replay.mp4">Open MP4</a></nav>
-<details><summary>Read the replay</summary>
-<ol>
-<li>Four leads arrive. A and C allow a callback. B and D do not. D separately allows quote follow-up.</li>
-<li>C opts out. At 12 simulated seconds, A qualifies for a callback. The repeated event, B's missing permission and C's opt-out all lead to holds.</li>
-<li>A and D have open quotes. A replies, so only D qualifies for a follow-up. D books and the next reminder stops.</li>
-<li>The same decisions were verified in Node.js and n8n. Both runs recorded one eligible callback, one eligible quote follow-up, five held actions and one booking.</li>
-</ol></details>
-<p>Built and tested with OpenAI Codex. For a different example, see <a href="https://github.com/cobysmckinney/workflow-lab/tree/main/book-print">how the print workflow handles duplicate orders</a>.</p>
-</main>
-</body></html>
+  <header>
+    <strong>Workflow Lab</strong>
+    <a href="projects/#workflow-lab">All projects</a>
+  </header>
+  <main>
+    <h1>When should a follow-up stop?</h1>
+    <p>One customer replies ten seconds before a reminder is due. Another books the job. See how an n8n workflow cancels both reminders.</p>
+    <video src="lead-replay.mp4" controls playsinline preload="metadata" poster="replay.png" aria-label="29-second silent replay of the sample workflow" aria-describedby="example"></video>
+    <nav aria-label="Example files">
+      <a href="https://github.com/cobysmckinney/workflow-lab/tree/main/home-services">View code</a>
+      <a href="https://github.com/cobysmckinney/workflow-lab/blob/main/home-services/receipt.json">Decision log</a>
+      <a href="lead-replay.mp4">Open MP4</a>
+    </nav>
+    <details>
+      <summary>What happens in the replay</summary>
+      <ol>
+        <li>Four people fill out a form. A and C agree to a callback. B and D don’t. D asks for updates about a quote.</li>
+        <li>C opts out before the call. Only A qualifies. When the same request arrives again a second later, the workflow catches the duplicate.</li>
+        <li>On the simulated clock, A replies at 2:50. The workflow skips the reminder at 3:00. D qualifies for one reminder, then books the job. That stops the next reminder.</li>
+      </ol>
+    </details>
+  </main>
+  <footer>
+    <span id="example">This replay uses a simulated clock and fictional customers. No calls or messages went out.</span>
+    <a href="https://github.com/cobysmckinney/workflow-lab/tree/main/book-print">How I handle duplicate print orders</a>
+  </footer>
+</body>
+</html>

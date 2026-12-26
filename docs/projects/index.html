@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Try six independent projects for contractors, photographers and operations teams. Built with OpenAI Codex and sample data.">
+  <meta name="description" content="Coby McKinney’s software projects. Try an invoice matcher, plan a fence or see how an automated reminder stops when a customer replies.">
   <meta name="referrer" content="no-referrer">
   <title>Selected projects · Coby McKinney</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='3' y='3' width='34' height='34' rx='8' fill='%231933ef'/%3E%3C/svg%3E">
   <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script src="projects.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="projects.js?v=2" defer></script>
 </head>
 <body>
   <svg height="0" width="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -18,47 +18,65 @@
     </symbol>
   </svg>
   <header>
-    <span>Coby McKinney<span class="period">.</span></span>
+    <span class="identity">Coby McKinney<span class="period">.</span> <span class="role">Software developer</span></span>
     <a href="https://github.com/cobysmckinney">GitHub<svg aria-hidden="true"><use href="#out"/></svg></a>
   </header>
   <main>
     <h1>Selected projects</h1>
     <div class="showcase">
       <nav aria-label="Projects">
-        <a aria-current="true" href="https://cobysmckinney.github.io/proofpress/" data-key="proofpress"
-          data-caption="Choose photos, add notes and return a selection to the photographer."
-          data-description="An offline gallery of ceramic still lifes with selection and comment controls."><span>01</span>Proofpress</a>
+        <a aria-current="true" href="https://cobysmckinney.github.io/proofpress/" data-key="proofpress" data-image="proofpress.jpg"
+          data-caption="Choose photos, leave notes and export a shortlist for the photographer."
+          data-description="A gallery of ceramic still lifes with controls for selecting and commenting on photos.">
+          <span class="number" aria-hidden="true">01</span>
+          <span><strong>Proofpress</strong><small>Photo proofing</small></span>
+        </a>
         <a href="https://cobysmckinney.github.io/yardplan/" data-key="yardplan"
-          data-caption="Draw a fence, place gates and print an itemized materials estimate."
-          data-description="A dimensioned fence plan with panel counts, posts, gates and sample prices."><span>02</span>Yardplan</a>
+          data-caption="Change a fence length or add a gate. The estimate updates the panel count, posts and cost."
+          data-description="A fence plan with measurements, gates, panel counts and an itemized estimate.">
+          <span class="number" aria-hidden="true">02</span>
+          <span><strong>Yardplan</strong><small>Fence estimates</small></span>
+        </a>
         <a href="https://cobysmckinney.github.io/ledgerfold/" data-key="ledgerfold"
-          data-caption="Match payments to invoices, review discrepancies and export a report."
-          data-description="An invoice table and two payments that leave an invoice short by $50."><span>03</span>LedgerFold</a>
+          data-caption="Two payments cover $1,200 of a $1,250 invoice. LedgerFold shows the $50 still due, even after you mark it reviewed."
+          data-description="Invoice INV-1047 with two linked payments and a $50 shortfall.">
+          <span class="number" aria-hidden="true">03</span>
+          <span><strong>LedgerFold</strong><small>Invoice matching</small></span>
+        </a>
         <a href="https://cobysmckinney.github.io/rackline/" data-key="rackline"
-          data-caption="Compare hosting plans and get a quote in a WordPress calculator."
-          data-description="A hosting plan comparison with adjustable requirements and billing options."><span>04</span>Rackline</a>
+          data-caption="Compare hosting plans in WordPress. The sample plan costs $16 a month or $153.60 for a year, a saving of $38.40."
+          data-description="A WordPress calculator comparing hosting plans, regional fees and billing periods.">
+          <span class="number" aria-hidden="true">04</span>
+          <span><strong>Rackline</strong><small>Hosting calculator</small></span>
+        </a>
         <a href="https://cobysmckinney.github.io/pagepair/" data-key="pagepair"
-          data-caption="Check links, forms and search metadata before a website migration."
-          data-description="Side-by-side inputs and a list of changes found between two saved HTML pages."><span>05</span>Pagepair</a>
-        <a href="https://cobysmckinney.github.io/workflow-lab/" data-key="workflow-lab"
-          data-caption="Watch an n8n test stop reminders after a customer replies or books."
-          data-description="An event log from a local lead follow-up test with four fictional customers."><span>06</span>Workflow lab</a>
+          data-caption="This example catches a missing quote link and a tag that would keep the new page out of search results."
+          data-description="Two HTML samples and a report of changes to links, forms and page titles.">
+          <span class="number" aria-hidden="true">05</span>
+          <span><strong>Pagepair</strong><small>Site migrations</small></span>
+        </a>
+        <a href="https://cobysmckinney.github.io/workflow-lab/" data-key="workflow-lab" data-image="../replay.png"
+          data-caption="What if a customer replies just before a reminder goes out? Watch the n8n workflow stop the message."
+          data-description="The workflow skips a reminder for A, who already replied, and approves one for D, who requested updates.">
+          <span class="number" aria-hidden="true">06</span>
+          <span><strong>Workflow Lab</strong><small>Follow-up automation</small></span>
+        </a>
         <svg class="pointer" aria-hidden="true" viewBox="0 0 32 24"><path d="M2 12h27m-9-9 9 9-9 9"/></svg>
       </nav>
       <figure aria-live="polite" aria-atomic="true">
         <a id="preview" aria-label="Try Proofpress" href="https://cobysmckinney.github.io/proofpress/" tabindex="-1">
-          <img src="proofpress.jpg" alt="An offline gallery of ceramic still lifes with selection and comment controls." width="1366" height="860">
+          <img src="proofpress.jpg" alt="A gallery of ceramic still lifes with controls for selecting and commenting on photos." width="1366" height="860">
         </a>
         <figcaption>
-          <p>Choose photos, add notes and return a selection to the photographer.</p>
+          <p>Choose photos, leave notes and export a shortlist for the photographer.</p>
           <div class="links">
-            <a id="live" href="https://cobysmckinney.github.io/proofpress/">Live demo<svg aria-hidden="true"><use href="#out"/></svg></a>
-            <a id="source" href="https://github.com/cobysmckinney/proofpress">Source<svg aria-hidden="true"><use href="#out"/></svg></a>
+            <a id="live" href="https://cobysmckinney.github.io/proofpress/"><span>Open demo</span><svg aria-hidden="true"><use href="#out"/></svg></a>
+            <a id="source" href="https://github.com/cobysmckinney/proofpress">View code<svg aria-hidden="true"><use href="#out"/></svg></a>
           </div>
         </figcaption>
       </figure>
     </div>
   </main>
-  <footer>Independent demos built with OpenAI Codex and sample data.</footer>
+  <footer>Personal projects shown with sample data.</footer>
 </body>
 </html>

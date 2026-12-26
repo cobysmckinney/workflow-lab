@@ -1,10 +1,19 @@
-# Workflow lab
+# Workflow Lab
 
-Runnable examples with synthetic data and local substitutes for external services. Built and tested with OpenAI Codex.
+[See all six projects](https://cobysmckinney.github.io/workflow-lab/projects/) or explore the two workflows in this repository.
 
-[Explore the project gallery](https://cobysmckinney.github.io/workflow-lab/projects/) to try the workflows and five other independent demos. The gallery uses local screenshots of the running projects and a bundled copy of [Inter](docs/projects/inter-license.txt).
+## A customer has already replied
 
-- [Book printing](book-print/) assembles out-of-order PDF pages, checks the cover and prevents duplicate requests. See the [sample book](book-print/proof/interior.pdf) and the [test receipt](book-print/proof/receipt.json).
-- [Home services](home-services/) replays a lead workflow in n8n. It checks callback permissions, ignores duplicates and stops follow-ups after replies or bookings. Watch the [29-second replay](https://cobysmckinney.github.io/workflow-lab/lead-replay.mp4).
+A reminder is due in ten seconds. The customer replies. The [n8n workflow](home-services/) checks the latest event before deciding whether to follow up. It also handles repeat requests, bookings and opt-outs.
 
-Every example identifies the limits of the simulation. No account, credentials or paid services are needed.
+[Watch the 29-second replay](https://cobysmckinney.github.io/workflow-lab/) · [Read the decision log](home-services/receipt.json)
+
+## A printer accepts the order but the confirmation never arrives
+
+Sending the order again could print a second book. The [print workflow](book-print/) saves the order in SQLite before submission and holds it for review if the printer times out. It also checks that every page appears once and in the right order.
+
+[Open the sample book](book-print/proof/interior.pdf) · [See the recorded run](book-print/proof/receipt.json)
+
+## About the examples
+
+I used OpenAI Codex to build and test these projects. Both workflows run locally with fictional records. The printer is simulated, and the n8n example never calls or messages anyone.
